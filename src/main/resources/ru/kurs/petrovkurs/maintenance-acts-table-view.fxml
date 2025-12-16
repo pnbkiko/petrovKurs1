@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+
+<AnchorPane maxWidth="Infinity" maxHeight="Infinity"  prefHeight="600.0" prefWidth="800.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.kurs.petrovkurs.controller.MaintenanceActsTableViewController">
+    <children>
+        <BorderPane style="-fx-padding: 10;" styleClass="main-border" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                    AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+            <!-- Верхняя панель -->
+            <top>
+                <HBox styleClass="top-bar" BorderPane.alignment="CENTER_LEFT">
+                    <children>
+                        <MenuBar maxWidth="1.7976931348623157E308" prefHeight="25" prefWidth="381" HBox.hgrow="ALWAYS" styleClass="menu-bar">
+                            <menus>
+
+                                <Menu mnemonicParsing="false" text="Правка">
+                                    <items>
+                                        <MenuItem fx:id="MenuItemAdd" mnemonicParsing="false" onAction="#MenuItemAddAction" text="Добавить" styleClass="menu-item"/>
+                                        <MenuItem fx:id="MenuItemDelete" mnemonicParsing="false" onAction="#MenuItemDeleteAction" text="Удалить" styleClass="menu-item"/>
+                                    </items>
+                                </Menu>
+                            </menus>
+                        </MenuBar>
+                        <Label fx:id="LabelDate" prefWidth="120" maxWidth="120" text="Label" textAlignment="RIGHT" styleClass="label-date" BorderPane.alignment="CENTER_RIGHT">
+                            <padding>
+                                <Insets right="20"/>
+                            </padding>
+                        </Label>
+                    </children>
+                </HBox>
+            </top>
+            <!-- Центр -->
+            <center>
+                <BorderPane>
+                    <!-- Верхний блок с фильтром -->
+                    <top>
+                        <FlowPane rowValignment="TOP" hgap="10" vgap="10" styleClass="search-pane" BorderPane.alignment="CENTER">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            <children>
+                                <DatePicker fx:id="DatePickerFilter" promptText="Выберите дату" styleClass="search-field"/>
+                            </children>
+                        </FlowPane>
+                    </top>
+                    <!-- Таблица -->
+                    <center>
+                        <TableView fx:id="TableViewMaintenanceActs" tableMenuButtonVisible="true" prefHeight="400" styleClass="table-view">
+                            <columns>
+                                <TableColumn fx:id="TableColumnMachines" text="Станок" prefWidth="200"/>
+                                <TableColumn fx:id="TableColumnTypes" text="Вид ТО" prefWidth="200"/>
+                                <TableColumn fx:id="TableColumnDate" text="Дата" prefWidth="200"/>
+                                <TableColumn fx:id="TableColumnEngineer" text="Инженер" prefWidth="200"/>
+                                <TableColumn fx:id="TableColumnNotes" text="Замечания" prefWidth="200"/>
+                                <TableColumn fx:id="TableColumnSigned" text="Подпись" prefWidth="200"/>
+                            </columns>
+                        </TableView>
+                    </center>
+                </BorderPane>
+            </center>
+            <!-- Нижняя панель -->
+            <bottom>
+                <HBox styleClass="bottom-bar" spacing="20" alignment="CENTER_LEFT" BorderPane.alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Label fx:id="LabelInfo" text="Label" styleClass="label-info"/>
+                </HBox>
+            </bottom>
+        </BorderPane>
+    </children>
+</AnchorPane>

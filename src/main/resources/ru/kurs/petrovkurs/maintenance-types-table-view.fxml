@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+
+<?import javafx.scene.control.DatePicker?>
+<AnchorPane maxWidth="Infinity" maxHeight="Infinity" prefHeight="600" prefWidth="800" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.kurs.petrovkurs.controller.MaintenanceTypesTableViewController" stylesheets="styles.css">
+    <children>
+        <BorderPane style="-fx-padding: 10;" styleClass="main-border"
+                    AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                    AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+            <top>
+                <HBox BorderPane.alignment="CENTER_LEFT">
+                    <children>
+                        <MenuBar maxWidth="1.7976931348623157E308" prefHeight="25.0" prefWidth="381.0" HBox.hgrow="ALWAYS">
+                            <menus>
+                                <Menu mnemonicParsing="false" text="Правка">
+                                    <items>
+                                        <MenuItem fx:id="MenuItemAdd" mnemonicParsing="false" onAction="#MenuItemAddAction" text="Добавить" />
+                                        <MenuItem fx:id="MenuItemDelete" mnemonicParsing="false" onAction="#MenuItemDeleteAction" text="Удалить" />
+                                    </items>
+                                </Menu>
+
+                            </menus>
+                        </MenuBar>
+                        <Label fx:id="LabelDate" alignment="CENTER_RIGHT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="120.0"  text="Label" textAlignment="RIGHT" HBox.hgrow="ALWAYS">
+                            <padding>
+                                <Insets right="20.0" />
+                            </padding>
+                        </Label>
+                    </children>
+                </HBox>
+            </top>
+            <center>
+                <BorderPane BorderPane.alignment="CENTER">
+                    <center>
+                        <TableView fx:id="TableViewMaintenanceTypes" prefHeight="200.0" prefWidth="200.0" tableMenuButtonVisible="true" BorderPane.alignment="CENTER">
+                            <columns>
+
+                                <TableColumn id="TableColumnName" fx:id="TableColumnName" minWidth="0.0" prefWidth="500.0" text="Название" />
+                                <TableColumn id="TableColumnIntervalDays" fx:id="TableColumnIntervalDays" minWidth="0.0" prefWidth="500.0" text="Интервал дней" />
+
+
+
+                            </columns>
+                        </TableView>
+                    </center>
+                </BorderPane>
+            </center>
+            <bottom>
+                <Label fx:id="LabelInfo" text="Label" BorderPane.alignment="CENTER_LEFT" />
+            </bottom>
+        </BorderPane>
+    </children>
+</AnchorPane>

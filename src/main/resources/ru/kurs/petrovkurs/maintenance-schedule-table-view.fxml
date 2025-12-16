@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane maxWidth="Infinity" maxHeight="Infinity" prefHeight="600" prefWidth="800"
+            xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ru.kurs.petrovkurs.controller.MaintenanceScheduleTableViewController"
+            stylesheets="@styles.css">
+    <children>
+        <BorderPane style="-fx-padding: 10;" styleClass="main-border"
+                    AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+                    AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+            <top>
+                <!-- В секции top или рядом с другими элементами управления -->
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="top-bar">
+                    <children>
+
+                        <MenuBar prefWidth="600" styleClass="menu-bar">
+                            <menus>
+
+                                <Menu mnemonicParsing="false" text="Правка" styleClass="menu">
+                                    <items>
+                                        <MenuItem fx:id="MenuItemAdd" mnemonicParsing="false" onAction="#MenuItemAddAction" text="Добавить" styleClass="menu-item"/>
+                                        <MenuItem fx:id="MenuItemDelete" mnemonicParsing="false" onAction="#MenuItemDeleteAction" text="Удалить" styleClass="menu-item"/>
+                                    </items>
+                                </Menu>
+                            </menus>
+                        </MenuBar>
+                        <Label fx:id="LabelDate" prefWidth="150" text="Выберите дату" styleClass="label-date"/>
+                    </children>
+                </HBox>
+            </top>
+            <center>
+                <VBox spacing="10" styleClass="center-box">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+
+                        <Label text="Фильтр по дате:" styleClass="label"/>
+                        <DatePicker fx:id="DatePickerFilter" promptText="Выберите дату" styleClass="date-picker"/>
+                    </HBox>
+                    <TableView fx:id="TableViewMaintenanceSchedule" tableMenuButtonVisible="true" styleClass="table-view">
+                        <columns>
+                            <TableColumn fx:id="TableColumnMachines" text="Станок" prefWidth="200"/>
+                            <TableColumn fx:id="TableColumnTypes" text="Вид ТО" prefWidth="200"/>
+                            <TableColumn fx:id="TableColumnNextDue" text="Дата следующего ТО" prefWidth="200"/>
+                            <TableColumn fx:id="TableColumnLastDone" text="Дата последнего ТО" prefWidth="200"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </center>
+            <bottom>
+                <HBox spacing="20" alignment="CENTER_LEFT" styleClass="bottom-bar">
+                    <Label fx:id="LabelInfo" text="Информация" styleClass="label-info"/>
+                     </HBox>
+            </bottom>
+        </BorderPane>
+    </children>
+</AnchorPane>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ru.kurs.petrovkurs.controller.MaintenanceCalendarController"
+            style="-fx-padding: 20; -fx-background-color: white;">
+
+    <top>
+        <HBox alignment="CENTER" spacing="10">
+            <Button fx:id="prevMonthButton" text="&lt;" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Label fx:id="monthYearLabel" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Button fx:id="nextMonthButton" text="&gt;" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="20">
+            <GridPane fx:id="calendarGrid"
+                      hgap="5" vgap="5"
+                      style="-fx-padding: 10;"/>
+
+            <VBox fx:id="legendBox" spacing="10"
+                  style="-fx-padding: 10; -fx-border-color: #cccccc; -fx-border-width: 1; -fx-border-radius: 5;">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" style="-fx-padding: 10;">
+            <Button fx:id="closeButton" text="Закрыть"
+                    style="-fx-padding: 8 20 8 20;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
